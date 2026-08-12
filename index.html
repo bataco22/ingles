@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>English Real</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+<header class="topbar">
+<div><h1>English Real</h1><p>Aprende a usar el inglés, no solo a contestar ejercicios.</p></div>
+<button id="resetBtn" class="ghost">Reiniciar</button>
+</header>
+
+<section id="homeView" class="view active">
+<div class="hero card">
+<span class="badge">v1 · sin IA externa</span>
+<h2>Tu entrenamiento real</h2>
+<p>Situaciones cotidianas, respuesta libre, corrección y repaso de errores.</p>
+<div class="stats">
+<div><strong id="xpStat">0</strong><span>XP</span></div>
+<div><strong id="doneStat">0</strong><span>Retos</span></div>
+<div><strong id="accuracyStat">0%</strong><span>Precisión</span></div>
+</div>
+</div>
+
+<div class="grid">
+<button class="menu card" data-go="lesson"><span>🗣️</span><div><h3>Situación real</h3><p>Responde sin opciones.</p></div></button>
+<button class="menu card" data-go="review"><span>🔁</span><div><h3>Repasar errores</h3><p id="reviewCount">0 pendientes</p></div></button>
+<button class="menu card" data-go="progress"><span>📈</span><div><h3>Progreso</h3><p>Comprueba si realmente mejoras.</p></div></button>
+</div>
+
+<div class="card"><h3>Objetivo actual</h3><p>Hablar con seguridad en viajes, compras, transporte, restaurantes y conversaciones básicas.</p></div>
+</section>
+
+<section id="lessonView" class="view">
+<button class="back">← Inicio</button>
+<div class="card lesson-card">
+<div class="lesson-meta"><span id="lessonTag" class="badge"></span><span id="lessonNumber"></span></div>
+<h2 id="lessonTitle"></h2>
+<p id="lessonPrompt" class="prompt"></p>
+<label for="answerInput">Responde en inglés:</label>
+<textarea id="answerInput" rows="5" placeholder="Escribe como puedas. No busques perfección."></textarea>
+<button id="checkBtn" class="primary">Revisar respuesta</button>
+<div id="feedback" class="feedback hidden">
+<h3>Corrección</h3>
+<p id="feedbackText"></p>
+<div class="scorebox">
+<div><span>Comunicación</span><strong id="commScore">0/10</strong></div>
+<div><span>Estructura</span><strong id="structScore">0/10</strong></div>
+<div><span>Vocabulario</span><strong id="vocabScore">0/10</strong></div>
+</div>
+<button id="nextBtn" class="primary">Siguiente reto</button>
+</div>
+</div>
+</section>
+
+<section id="reviewView" class="view">
+<button class="back">← Inicio</button>
+<div class="card"><h2>Repaso inteligente</h2><p>Volvemos a practicar frases donde tuviste más dificultad.</p><div id="reviewList"></div></div>
+</section>
+
+<section id="progressView" class="view">
+<button class="back">← Inicio</button>
+<div class="card">
+<h2>Tu progreso</h2>
+<div class="progress-bars">
+<label>Comunicación <span id="pComm">0%</span></label><div class="bar"><i id="bComm"></i></div>
+<label>Estructura <span id="pStruct">0%</span></label><div class="bar"><i id="bStruct"></i></div>
+<label>Vocabulario <span id="pVocab">0%</span></label><div class="bar"><i id="bVocab"></i></div>
+</div>
+<div class="history" id="history"></div>
+</div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
